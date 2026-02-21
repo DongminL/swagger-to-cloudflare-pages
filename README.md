@@ -25,7 +25,7 @@ Store the following values as [GitHub Actions secrets](https://docs.github.com/e
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `openapi-file-path` | ✅ | — | Path to the OpenAPI/Swagger spec file (JSON or YAML) |
+| `spec-file-path` | ✅ | — | Path to the OpenAPI/Swagger spec file (JSON or YAML) |
 | `cloudflare-account-id` | ✅ | — | Cloudflare account ID |
 | `cloudflare-api-token` | ✅ | — | Cloudflare API token |
 | `project-name` | ✅ | — | Cloudflare Pages project name |
@@ -45,7 +45,7 @@ jobs:
       - name: Deploy Swagger UI to Cloudflare Pages
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi-file-path: build/api-spec/openapi3.yaml
+          spec-file-path: build/api-spec/openapi3.yaml
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           project-name: my-api-docs
@@ -58,7 +58,7 @@ jobs:
       - name: Deploy Swagger UI to Cloudflare Pages
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi-file-path: docs/openapi.json
+          spec-file-path: docs/openapi.json
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           project-name: my-api-docs

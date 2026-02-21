@@ -25,7 +25,7 @@ OpenAPI/Swagger 스펙을 Swagger UI 정적 사이트로 변환하고, **Cloudfl
 
 | Input | 필수 | 기본값 | 설명 |
 |---|---|---|---|
-| `openapi-file-path` | ✅ | — | OpenAPI/Swagger 스펙 파일 경로 (JSON 또는 YAML) |
+| `spec-file-path` | ✅ | — | OpenAPI/Swagger 스펙 파일 경로 (JSON 또는 YAML) |
 | `cloudflare-account-id` | ✅ | — | Cloudflare 계정 ID |
 | `cloudflare-api-token` | ✅ | — | Cloudflare API 토큰 |
 | `project-name` | ✅ | — | Cloudflare Pages 프로젝트 이름 |
@@ -45,7 +45,7 @@ jobs:
       - name: Swagger UI를 Cloudflare Pages에 배포
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi-file-path: build/api-spec/openapi3.yaml
+          spec-file-path: build/api-spec/openapi3.yaml
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           project-name: my-api-docs
@@ -58,7 +58,7 @@ jobs:
       - name: Swagger UI를 Cloudflare Pages에 배포
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi-file-path: docs/openapi.json
+          spec-file-path: docs/openapi.json
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           project-name: my-api-docs

@@ -6,7 +6,7 @@ branding:
   color: 'orange'
 
 inputs:
-  openapi-file-path:
+  spec-file-path:
     description: 'Path to the OpenAPI/Swagger spec file (e.g. build/api-spec/openapi3.yaml)'
     required: true
   cloudflare-account-id:
@@ -33,7 +33,7 @@ runs:
       uses: Legion2/swagger-ui-action@v1
       with:
         output: ${{ inputs.output-dir }}
-        spec-file: ${{ inputs.openapi-file-path }}
+        spec-file: ${{ inputs.spec-file-path }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
 
     - name: Deploy to Cloudflare Pages
