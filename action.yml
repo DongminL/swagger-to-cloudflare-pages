@@ -1,0 +1,41 @@
+name: 'Swagger UI to Cloudflare Pages'
+description: 'Converts an OpenAPI/Swagger JSON/YAML spec into Swagger UI static files and deploys them to Cloudflare Pages.'
+
+inputs:
+  openapi_file_path:
+    description: 'Path to the OpenAPI/Swagger spec file (e.g. build/api-spec/openapi3.yaml)'
+    required: true
+  cloudflare_account_id:
+    description: 'Cloudflare account ID'
+    required: true
+  cloudflare_api_token:
+    description: 'Cloudflare API token'
+    required: true
+  project_name:
+    description: 'Cloudflare Pages project name'
+    required: true
+  output_dir:
+    description: 'Directory name where Swagger UI static files will be generated'
+    required: false
+    default: 'swagger-ui'
+  github_token:
+    description: 'GitHub token used by the Swagger UI action and the Wrangler action'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Generate Swagger UI static files
+      uses: Legion2/swagger-ui-action@v1
+      with:
+        output: ${{ inputs.output_dir }}
+        spec-file: ${{ inputs.openapi_file_path }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+
+    - name: Deploy to Cloudflare Pages
+      uses: cloudflare/wrangler-action@v3
+      with:
+        apiToken: ${{ inputs.cloudflare_api_token }}
+        accountId: ${{ inputs.cloudflare_account_id }}
+        command: pages deploy ${{ inputs.output_dir }} --project-name="${{ inputs.project_name }}"
+        gitHubToken: ${{ inputs.github_token }}
