@@ -1,5 +1,7 @@
 ﻿# Swagger to Cloudflare Pages
 
+🌎 지원하는 언어: [English](../README.md) | 한국어
+
 OpenAPI/Swagger 스펙을 Swagger UI 정적 사이트로 변환하고, **Cloudflare Pages**에 단일 스텝으로 배포하는 GitHub Actions [Composite Action](https://docs.github.com/en/actions/creating-actions/creating-a-composite-action)입니다.
 
 ## 동작 방식

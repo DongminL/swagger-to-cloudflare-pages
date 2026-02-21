@@ -1,5 +1,7 @@
 ﻿# Swagger to Cloudflare Pages
 
+🌎 Supported Languages: English | [한국어](./docs/README.ko.md)
+
 A GitHub Actions [Composite Action](https://docs.github.com/en/actions/creating-actions/creating-a-composite-action) that converts an OpenAPI/Swagger spec into a Swagger UI static site and deploys it to **Cloudflare Pages** in a single step.
 
 ## What it does
