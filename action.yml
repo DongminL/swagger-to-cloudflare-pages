@@ -1,6 +1,10 @@
 name: 'Swagger UI to Cloudflare Pages'
 description: 'Converts an OpenAPI/Swagger JSON/YAML spec into Swagger UI static files and deploys them to Cloudflare Pages.'
 
+branding:
+  icon: 'upload-cloud'
+  color: 'orange'
+
 inputs:
   openapi_file_path:
     description: 'Path to the OpenAPI/Swagger spec file (e.g. build/api-spec/openapi3.yaml)'
