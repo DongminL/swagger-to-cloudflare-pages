@@ -1,4 +1,4 @@
-# Swagger to Cloudflare Pages
+﻿# Swagger to Cloudflare Pages
 
 OpenAPI/Swagger 스펙을 Swagger UI 정적 사이트로 변환하고, **Cloudflare Pages**에 단일 스텝으로 배포하는 GitHub Actions [Composite Action](https://docs.github.com/en/actions/creating-actions/creating-a-composite-action)입니다.
 
@@ -25,12 +25,12 @@ OpenAPI/Swagger 스펙을 Swagger UI 정적 사이트로 변환하고, **Cloudfl
 
 | Input | 필수 | 기본값 | 설명 |
 |---|---|---|---|
-| `openapi_file_path` | ✅ | — | OpenAPI/Swagger 스펙 파일 경로 (JSON 또는 YAML) |
-| `cloudflare_account_id` | ✅ | — | Cloudflare 계정 ID |
-| `cloudflare_api_token` | ✅ | — | Cloudflare API 토큰 |
-| `project_name` | ✅ | — | Cloudflare Pages 프로젝트 이름 |
-| `github_token` | ✅ | — | GitHub 토큰 (`secrets.GITHUB_TOKEN`) |
-| `output_dir` | ❌ | `swagger-ui` | 정적 파일이 생성될 디렉토리 이름 |
+| `openapi-file-path` | ✅ | — | OpenAPI/Swagger 스펙 파일 경로 (JSON 또는 YAML) |
+| `cloudflare-account-id` | ✅ | — | Cloudflare 계정 ID |
+| `cloudflare-api-token` | ✅ | — | Cloudflare API 토큰 |
+| `project-name` | ✅ | — | Cloudflare Pages 프로젝트 이름 |
+| `github-token` | ✅ | — | GitHub 토큰 (`secrets.GITHUB_TOKEN`) |
+| `output-dir` | ❌ | `swagger-ui` | 정적 파일이 생성될 디렉토리 이름 |
 
 ## 사용 방법
 
@@ -45,11 +45,11 @@ jobs:
       - name: Swagger UI를 Cloudflare Pages에 배포
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi_file_path: build/api-spec/openapi3.yaml
-          cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          project_name: my-api-docs
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          openapi-file-path: build/api-spec/openapi3.yaml
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          project-name: my-api-docs
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ### 출력 디렉토리 커스텀
@@ -58,14 +58,14 @@ jobs:
       - name: Swagger UI를 Cloudflare Pages에 배포
         uses: DongminL/swagger-to-cloudflare-pages@v1
         with:
-          openapi_file_path: docs/openapi.json
-          cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          project_name: my-api-docs
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          output_dir: dist
+          openapi-file-path: docs/openapi.json
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          project-name: my-api-docs
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-dir: dist
 ```
 
 ## 참고 사항
 
-- `github_token`은 두 스텝 모두에서 사용됩니다: Swagger UI Action(저장소 접근)과 Wrangler Action(Actions Summary에 배포 URL 표시).
+- `github-token`은 두 스텝 모두에서 사용됩니다: Swagger UI Action(저장소 접근)과 Wrangler Action(Actions Summary에 배포 URL 표시).
